@@ -1,0 +1,16 @@
+HDRminator – Änderungen
+=======================
+
+Version 1.0 (27.12.2026) – Erste öffentliche Version
+- Belichtungsreihen (2 bis 9 Bilder) zu echtem HDR verrechnen, mit Ausrichtung und Geisterbild-Entfernung
+- KI-Tonemapping, KI-Struktur, Himmelserkennung und KI-Entrauschen, alles lokal auf dem Computer
+- Milchstraßenmodus: erkennt Milchstraßen-Landschaften und bearbeitet Himmel, Band und Vordergrund getrennt
+- 47 Looks für Landschaft, Sonnenuntergang, Milchstraße, Stadt, Architektur und mehr; eigene Looks speicherbar
+- 69 mitgelieferte LUTs, eigene .cube-Dateien hinzufügbar
+- Vorher/Nachher mit Schieberegler
+- Import: RAW, DNG, JPEG, TIFF, PNG. Export: JPEG, PNG, TIFF, DNG
+- Stapelverarbeitung mit automatischer Erkennung von Belichtungsreihen
+- Bildberechnung über OpenGL, KI über Vulkan (Intel, AMD, Nvidia)
+- Oberfläche Deutsch und Englisch, läuft unter X11 und Wayland
+- Freie Software unter der GNU GPL Version 3
+- Hieß in den Testversionen Dynaminator; deren Einstellungen, Looks, LUTs und Projekte werden übernommen

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+/mm/
+/mamba/
+/rt/
+/xcb/
+/root/
+/deb_root/
+/rpmb/
+/out/
+/i256.png
+/pack.log
