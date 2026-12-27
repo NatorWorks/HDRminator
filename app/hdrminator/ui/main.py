@@ -381,6 +381,6 @@ def qt_lang(c):
 def run(argv):
     QApplication.setDesktopFileName('hdrminator'); QApplication.setApplicationName(APP); QApplication.setApplicationDisplayName(APP); a=QApplication(argv); a.setStyle('Fusion'); p=QPalette()
     for r,c in((QPalette.Window,'#16181d'),(QPalette.WindowText,'#d5dae3'),(QPalette.Base,'#12141a'),(QPalette.AlternateBase,'#1c1f26'),(QPalette.Text,'#d5dae3'),(QPalette.Button,'#2c313c'),(QPalette.ButtonText,'#d5dae3'),(QPalette.Highlight,'#ffb454'),(QPalette.HighlightedText,'#1b1407'),(QPalette.ToolTipBase,'#2a2f3a'),(QPalette.ToolTipText,'#e8ebf0'),(QPalette.Link,'#ffb454'),(QPalette.PlaceholderText,'#7d8595')): p.setColor(r,QColor(c))
-    a.setPalette(p); a.setStyleSheet(theme.QSS.replace('@ARROW',os.path.join(DATA,'pfeil.svg'))); c=load_cfg(); filedlg.install(); W.LANG=c.get('lang') or ('de' if QLocale.system().language()==QLocale.German else 'en'); qt_lang(W.LANG); w=Main(c); f=[x for x in argv[1:] if not x.startswith('-')]; w.showMaximized()
+    a.setPalette(p); a.setStyleSheet(theme.QSS.replace('@ARROW',os.path.join(DATA,'pfeil.svg').replace('\\','/'))); c=load_cfg(); filedlg.install(); W.LANG=c.get('lang') or ('de' if QLocale.system().language()==QLocale.German else 'en'); qt_lang(W.LANG); w=Main(c); f=[x for x in argv[1:] if not x.startswith('-')]; w.showMaximized()
     if f: w.open_paths(f)
     return a.exec()

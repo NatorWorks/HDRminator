@@ -1,11 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Sascha Pape
 """Eingebaute Looks und .cube-Leser."""
-import os,json,numpy as np
+import os,sys,json,numpy as np
 from . import params as PR
 HERE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def cfg():
-    d=os.path.join(os.environ.get('XDG_CONFIG_HOME') or os.path.expanduser('~/.config'),'hdrminator')
+    d=os.path.join((os.environ.get('APPDATA') if sys.platform=='win32' else os.environ.get('XDG_CONFIG_HOME')) or os.path.expanduser('~/.config'),'hdrminator')
     if not os.path.isdir(d):                    # Einstellungen, Looks und LUTs aus der Zeit als Dynaminator übernehmen
         a=os.path.join(os.path.dirname(d),'dynaminator')
         if os.path.isdir(a):

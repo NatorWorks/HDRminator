@@ -2,7 +2,7 @@
 
 # HDRminator
 
-**HDR-Fotobearbeitung für Linux mit KI, die nur auf deinem Computer läuft.** Ein Projekt von Sascha Pape.
+**HDR-Fotobearbeitung für Linux und Windows mit KI, die nur auf deinem Computer läuft.** Ein Projekt von Sascha Pape.
 
 ![HDRminator: Hauptfenster mit Vorher und Nachher](bilder/01-hauptfenster.png)
 
@@ -42,6 +42,8 @@
 
 Die Pakete liegen unter **Releases**. Es wird nichts aus dem Internet nachgeladen.
 
+**Windows 10 und 11 (64 Bit)**: `HDRminator-1.0.1-Setup.exe` herunterladen und starten. Meldet sich Windows mit „Der Computer wurde durch Windows geschützt“, auf „Weitere Informationen“ und dann „Trotzdem ausführen“ klicken. Das Setup ist nicht signiert.
+
 **Linux Mint, Ubuntu, Debian**
 
 ```
@@ -67,6 +69,7 @@ Voraussetzungen: 64 Bit, ab Ubuntu 22.04, Mint 21, Debian 12 oder einem aktuelle
 ./umgebung.sh        # lädt Python und Bibliotheken in diesen Ordner
 ./start.sh           # startet HDRminator
 ./paket-bauen.sh     # baut .deb und .rpm in den Ordner out
+windows/bauen.sh     # baut das Windows-Setup, ebenfalls unter Linux
 ```
 
 Zum Bauen der Pakete werden `patchelf`, `dpkg-deb`, `rpmbuild`, `strip` und ImageMagick gebraucht.
@@ -81,6 +84,6 @@ Dir gefällt HDRminator? [Spendiere einen Kaffee über PayPal](https://www.paypa
 
 ---
 
-**English:** HDRminator is an HDR photo editor for Linux with AI that runs entirely on your computer. It merges brackets, develops RAW files and has a dedicated Milky Way mode. Get the packages from **Releases**. The interface is available in German and English. Licensed under the GNU GPL version 3.
+**English:** HDRminator is an HDR photo editor for Linux and Windows with AI that runs entirely on your computer. It merges brackets, develops RAW files and has a dedicated Milky Way mode. Get the packages from **Releases**. The interface is available in German and English. Licensed under the GNU GPL version 3.
 
 **Fotos in den Bildschirmfotos / photos in the screenshots:** Tal: Brodie Vissers (CC0) · Milchstraße: Jeff Morgan ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), bearbeitet / edited) · Boote: Quangpraha (CC0) · Berggrat: Rosan Harmens (CC0) · Hochhaus: jplenio (CC0)

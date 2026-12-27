@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Sascha Pape
 """OpenGL-Rechenkern. Nutzt EGL ohne Fenster, daher gleich auf X11 und Wayland."""
-import os,math,numpy as np
+import os,sys,math,numpy as np
 HERE=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SOFT=('llvmpipe','softpipe','swrast','software')
 def _score(r):
@@ -17,6 +17,7 @@ def open_context(want=None):
     """Öffnet die stärkste Grafikkarte (oder die gewählte). Fällt auf Software-Rendering zurück."""
     import moderngl
     found=[];errs=[]
+    if sys.platform=='win32': return _open_windows(want)
     if want!='cpu':
         for i in range(8):
             try: c=moderngl.create_context(standalone=True,backend='egl',device_index=i,require=330)
@@ -37,6 +38,40 @@ def open_context(want=None):
             try:
                 c=moderngl.create_context(standalone=True,require=330,**({'backend':be} if be else {})); return c,[f[0] for f in found]
             except Exception as e: errs.append(str(e))
+    raise GpuError('OpenGL 3.3 ist nicht verfügbar: '+'; '.join(errs[-3:]))
+_mesa=None
+def _mesa_windows():
+    """Kontext des mitgelieferten Software-Treibers auf einem unsichtbaren Fenster; gibt den Pfad der Bibliothek zurück."""
+    global _mesa
+    import ctypes as C,PySide6
+    from ctypes import wintypes as W
+    f=os.path.join(os.path.dirname(PySide6.__file__),'opengl32sw.dll'); G=C.WinDLL(f); U=C.WinDLL('user32'); V=C.c_void_p
+    U.CreateWindowExW.restype=V; U.CreateWindowExW.argtypes=[W.DWORD,W.LPCWSTR,W.LPCWSTR,W.DWORD]+[C.c_int]*4+[V]*4; U.GetDC.restype=V; U.GetDC.argtypes=[V]
+    h=U.CreateWindowExW(0,'STATIC','',0x80000000,0,0,8,8,None,None,None,None); dc=U.GetDC(h)
+    p=(C.c_ubyte*40)(); p[0]=40; p[2]=1; p[4]=0x25; p[9]=32; p[16]=8   # PIXELFORMATDESCRIPTOR: Fenster, OpenGL, doppelt gepuffert, 32 Bit
+    for n,r,*a in(('wglChoosePixelFormat',C.c_int,V,V),('wglSetPixelFormat',C.c_int,V,C.c_int,V),('wglCreateContext',V,V),('wglMakeCurrent',C.c_int,V,V),('wglGetProcAddress',V,C.c_char_p)):
+        q=getattr(G,n); q.restype=r; q.argtypes=a
+    i=G.wglChoosePixelFormat(dc,p)
+    if not i or not G.wglSetPixelFormat(dc,i,p): raise GpuError('Pixelformat')
+    c=G.wglCreateContext(dc)
+    if not c or not G.wglMakeCurrent(dc,c): raise GpuError('Kontext')
+    k=G.wglGetProcAddress(b'wglCreateContextAttribsARB')
+    if k:
+        n=C.WINFUNCTYPE(V,V,V,V)(k)(dc,None,(C.c_int*7)(0x2091,3,0x2092,3,0x9126,1,0))
+        if n and G.wglMakeCurrent(dc,n): c=n
+    _mesa=(G,h,dc,c); return f
+def _open_windows(want):
+    """Windows: Den Treiber der aktiven Karte wählt das System. Ohne OpenGL 3.3 rechnet der mitgelieferte Software-Treiber (Mesa)."""
+    import moderngl
+    errs=[];names=[]
+    if want!='cpu':
+        try: c=moderngl.create_context(standalone=True,require=330); return c,[c.info['GL_RENDERER']]
+        except Exception as e: errs.append(str(e))
+    try:
+        c=moderngl.create_context(require=330,libgl=_mesa_windows()); return c,names
+    except Exception as e: errs.append(str(e))
+    try: c=moderngl.create_context(standalone=True,require=330); return c,[c.info['GL_RENDERER']]
+    except Exception as e: errs.append(str(e))
     raise GpuError('OpenGL 3.3 ist nicht verfügbar: '+'; '.join(errs[-3:]))
 class Renderer:
     MARGIN=12
