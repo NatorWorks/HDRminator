@@ -60,10 +60,16 @@ def _mesa_windows():
         n=C.WINFUNCTYPE(V,V,V,V)(k)(dc,None,(C.c_int*7)(0x2091,3,0x2092,3,0x9126,1,0))
         if n and G.wglMakeCurrent(dc,n): c=n
     _mesa=(G,h,dc,c); return f
+def _treiber_ok():
+    """Windows: Treiber zuerst in einem eigenen Prozess ausprobieren. Stürzt er ab, läuft das Programm trotzdem weiter."""
+    import subprocess
+    try: return b'GL OK' in subprocess.run([sys.executable,'-m','hdrminator.engine.gl'],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,timeout=40).stdout
+    except (OSError,subprocess.SubprocessError): return False
 def _open_windows(want):
     """Windows: Den Treiber der aktiven Karte wählt das System. Ohne OpenGL 3.3 rechnet der mitgelieferte Software-Treiber (Mesa)."""
     import moderngl
     errs=[];names=[]
+    if want!='cpu' and not _treiber_ok(): want='cpu'; errs.append('Grafiktreiber hat den Test nicht bestanden')
     if want!='cpu':
         try: c=moderngl.create_context(standalone=True,require=330); return c,[c.info['GL_RENDERER']]
         except Exception as e: errs.append(str(e))
@@ -147,3 +153,9 @@ def curve_table(pts,n=256):
     k=np.clip(np.searchsorted(x,q)-1,0,len(d)-1); h=np.diff(x)[k]; t=np.clip((q-x[k])/h,0,1)
     r=(2*t**3-3*t**2+1)*y[k]+(t**3-2*t**2+t)*h*m[k]+(-2*t**3+3*t**2)*y[k+1]+(t**3-t**2)*h*m[k+1]
     return np.clip(r,0,1)
+if __name__=='__main__':     # Treibertest: Kontext öffnen und alle Shader übersetzen
+    _treiber_ok=lambda:True
+    from hdrminator.engine import io as _io,core as _c,params as _p
+    r=Renderer(); a=_c.export(r,_c.make_doc(_io.Img(np.random.default_rng(0).random((200,300,3)).astype('f2'),{},raw=False,name='test')),_p.clean(dict(hdr=40,clarity=30,vibrance=20)))
+    if a.std()>1 and not r.soft or os.environ.get('HDRMINATOR_SOFT')=='1': print('GL OK',r.name,flush=True)
+    os._exit(0)
