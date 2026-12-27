@@ -45,13 +45,13 @@ Die Pakete liegen unter **Releases**. Es wird nichts aus dem Internet nachgelade
 **Linux Mint, Ubuntu, Debian**
 
 ```
-sudo apt install ./hdrminator_1.0_amd64.deb
+sudo apt install ./hdrminator_1.0.1_amd64.deb
 ```
 
 **Fedora**
 
 ```
-sudo dnf install ./hdrminator-1.0-1.x86_64.rpm
+sudo dnf install ./hdrminator-1.0.1-1.x86_64.rpm
 ```
 
 Voraussetzungen: 64 Bit, ab Ubuntu 22.04, Mint 21, Debian 12 oder einem aktuellen Fedora, dazu eine Grafikkarte mit OpenGL 3.3. Die KI nutzt Vulkan, sonst den Prozessor.

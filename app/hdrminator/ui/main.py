@@ -29,6 +29,9 @@ class Main(QMainWindow):
         old=s.centralWidget(); s.menuBar().clear()
         for tb in s.findChildren(QToolBar): s.removeToolBar(tb); tb.deleteLater()
         A=s.act; s.setWindowTitle(APP)
+        # Symbol und Name links neben dem Menü
+        w=QWidget(s.menuBar()); w.setObjectName('appname'); h=QHBoxLayout(w); h.setContentsMargins(8,0,8,0); h.setSpacing(7); i=QLabel(); i.setPixmap(s.windowIcon().pixmap(QSize(20,20),s.devicePixelRatioF())); h.addWidget(i); h.addWidget(QLabel(APP))
+        alt=s.menuBar().cornerWidget(Qt.TopLeftCorner); s.menuBar().setCornerWidget(w,Qt.TopLeftCorner); w.show(); alt and alt.deleteLater()
         s.a_open=A('Öffnen…','Open…',s.open,'open','Ctrl+O',tip=T('Foto oder RAW öffnen','Open photo or RAW')); s.a_merge=A('Belichtungsreihe zu HDR…','Merge bracket to HDR…',s.merge,'hdr','Ctrl+H',tip=T('Mehrere Belichtungen zu einem HDR-Bild verrechnen','Merge several exposures into one HDR image')); s.a_exp=A('Exportieren…','Export…',s.export,'export','Ctrl+E',tip=T('Als JPEG, PNG, TIFF oder DNG speichern','Save as JPEG, PNG, TIFF or DNG')); s.a_batch=A('Stapelverarbeitung…','Batch processing…',s.batch,'batch','Ctrl+B')
         s.a_save=A('Projekt speichern…','Save project…',s.save_project,'save','Ctrl+S'); s.a_und=A('Rückgängig','Undo',s.undo,'undo','Ctrl+Z'); s.a_red=A('Wiederholen','Redo',s.redo,'redo','Ctrl+Shift+Z'); s.a_reset=A('Alle Regler zurücksetzen','Reset all sliders',s.reset,'reset','Ctrl+R')
         s.a_ai=A('KI-Automatik','AI auto',s.auto,'ai','Ctrl+I',tip=T('Die KI erkennt die Szene und stellt die Regler passend ein','The AI detects the scene and sets the sliders accordingly'))
@@ -378,6 +381,6 @@ def qt_lang(c):
 def run(argv):
     QApplication.setDesktopFileName('hdrminator'); QApplication.setApplicationName(APP); QApplication.setApplicationDisplayName(APP); a=QApplication(argv); a.setStyle('Fusion'); p=QPalette()
     for r,c in((QPalette.Window,'#16181d'),(QPalette.WindowText,'#d5dae3'),(QPalette.Base,'#12141a'),(QPalette.AlternateBase,'#1c1f26'),(QPalette.Text,'#d5dae3'),(QPalette.Button,'#2c313c'),(QPalette.ButtonText,'#d5dae3'),(QPalette.Highlight,'#ffb454'),(QPalette.HighlightedText,'#1b1407'),(QPalette.ToolTipBase,'#2a2f3a'),(QPalette.ToolTipText,'#e8ebf0'),(QPalette.Link,'#ffb454'),(QPalette.PlaceholderText,'#7d8595')): p.setColor(r,QColor(c))
-    a.setPalette(p); a.setStyleSheet(theme.QSS.replace('@ARROW',os.path.join(DATA,'pfeil.svg'))); c=load_cfg(); filedlg.install(); W.LANG=c.get('lang') or ('de' if QLocale.system().language()==QLocale.German else 'en'); qt_lang(W.LANG); w=Main(c); f=[x for x in argv[1:] if not x.startswith('-')]; w.show()
+    a.setPalette(p); a.setStyleSheet(theme.QSS.replace('@ARROW',os.path.join(DATA,'pfeil.svg'))); c=load_cfg(); filedlg.install(); W.LANG=c.get('lang') or ('de' if QLocale.system().language()==QLocale.German else 'en'); qt_lang(W.LANG); w=Main(c); f=[x for x in argv[1:] if not x.startswith('-')]; w.showMaximized()
     if f: w.open_paths(f)
     return a.exec()

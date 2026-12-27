@@ -1,6 +1,11 @@
 HDRminator – Änderungen
 =======================
 
+Version 1.0.1 (27.12.2026)
+- Oben links im Fenster stehen jetzt das Programmsymbol und der Name
+- Das Fenster startet jetzt maximiert
+- Bei der Installation entsteht eine Verknüpfung auf dem Schreibtisch
+
 Version 1.0 (27.12.2026) – Erste öffentliche Version
 - Belichtungsreihen (2 bis 9 Bilder) zu echtem HDR verrechnen, mit Ausrichtung und Geisterbild-Entfernung
 - KI-Tonemapping, KI-Struktur, Himmelserkennung und KI-Entrauschen, alles lokal auf dem Computer

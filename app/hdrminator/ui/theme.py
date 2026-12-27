@@ -23,6 +23,6 @@ QListWidget#files{background:#12141a;border:1px solid #333a47;border-radius:4px}
 QToolTip{background:#2a2f3a;color:#e8ebf0;border:1px solid #454d5d;padding:6px}
 QStatusBar{background:#1c1f26;border-top:1px solid #0e1013} QStatusBar::item{border:0} QStatusBar QLabel,QLabel#dim{color:#99a1b0}
 QProgressBar{background:#12141a;border:1px solid #333a47;border-radius:4px;height:14px;text-align:center;font-size:11px} QProgressBar::chunk{background:#ffb454;border-radius:3px}
-QLabel#brand{color:#ffb454;font-weight:600;padding:0 10px} QLabel#h1{font-size:22px;font-weight:600;color:#fff}
+QWidget#appname QLabel{color:#fff;font-weight:600} QLabel#brand{color:#ffb454;font-weight:600;padding:0 10px} QLabel#h1{font-size:22px;font-weight:600;color:#fff}
 QTextBrowser{background:#12141a;border:1px solid #333a47;border-radius:4px;padding:8px}
 '''

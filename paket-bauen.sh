@@ -1,6 +1,6 @@
 #!/bin/bash
 set -e
-W=${W:-$(cd "$(dirname "$0")" && pwd)}; V=1.0; R=$W/root; rm -rf $R; O=$R/opt/hdrminator; mkdir -p $O $R/usr/{bin,share/{applications,metainfo,icons/hicolor/scalable/apps,icons/hicolor/256x256/apps,mime/packages,doc/hdrminator}}
+W=${W:-$(cd "$(dirname "$0")" && pwd)}; V=1.0.1; R=$W/root; rm -rf $R; O=$R/opt/hdrminator; mkdir -p $O $R/usr/{bin,share/{applications,metainfo,icons/hicolor/scalable/apps,icons/hicolor/256x256/apps,mime/packages,doc/hdrminator}}
 cp -a $W/rt $O/python; P=$O/python; S=$P/lib/python3.12/site-packages
 cd $P; rm -rf conda-meta include share man ssl compiler_compat etc lib/{cmake,pkgconfig,terminfo,tcl*,tk*,itcl*,thread*,Tk*,tdbc*,sqlite3*} lib/*.a lib/python3.12/{test,idlelib,tkinter,turtledemo,ensurepip,lib2to3,pydoc_data,config-*} lib/lib{tcl,tk,ssl,crypto,sqlite3,ncurses,tinfo,readline,form,menu,panel,asan,tsan,lsan,ubsan,itm,hwasan,python3.so}* x86_64-conda* 
 rm -f lib/python3.12/lib-dynload/{_ssl,_hashlib,_sqlite3,_tkinter,readline,_curses*,_test*,xx*,nis,_crypt}*.so; rm -f lib/lib{history,nsl,crypt}.*;     # GPL-Reste und Unbenutztes
@@ -72,7 +72,7 @@ cat > $R/usr/share/metainfo/io.github.saschapape.hdrminator.metainfo.xml <<'X'
   <provides><binary>hdrminator</binary></provides>
   <categories><category>Graphics</category><category>Photography</category></categories>
   <content_rating type="oars-1.1"/>
-  <releases><release version="1.0" date="2026-12-27"><description><p>First public release</p><p xml:lang="de">Erste öffentliche Version</p></description></release></releases>
+  <releases><release version="1.0.1" date="2026-12-27"/><release version="1.0" date="2026-12-27"><description><p>First public release</p><p xml:lang="de">Erste öffentliche Version</p></description></release></releases>
 </component>
 X
 cp $W/AENDERUNGEN.txt $W/app/hdrminator/data/LIZENZEN.md $R/usr/share/doc/hdrminator/; cp $W/copyright $R/usr/share/doc/hdrminator/copyright
@@ -115,6 +115,7 @@ command -v gtk-update-icon-cache >/dev/null && gtk-update-icon-cache -q -f /usr/
 command -v update-mime-database >/dev/null && update-mime-database /usr/share/mime || true
 exit 0
 X
+sed -i "1r $W/schreibtisch.sh" deb_root/DEBIAN/postinst deb_root/DEBIAN/postrm  # Symbol auf dem Schreibtisch
 chmod 755 deb_root/DEBIAN/post*; (cd deb_root && find usr opt -type f -print0 | xargs -0 md5sum > DEBIAN/md5sums)
 dpkg-deb --root-owner-group -Zxz -z6 --build deb_root out/hdrminator_${V}_amd64.deb
 # ---- rpm ----
@@ -157,4 +158,5 @@ update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || :
 gtk-update-icon-cache -q -f /usr/share/icons/hicolor >/dev/null 2>&1 || :
 update-mime-database /usr/share/mime >/dev/null 2>&1 || :
 X
+sed -i -e "/^%post$/r $W/schreibtisch.sh" -e "/^%postun$/r $W/schreibtisch.sh" rpmb/SPECS/d.spec
 rpmbuild -bb --quiet --define "_topdir $W/rpmb" --target x86_64 rpmb/SPECS/d.spec; cp rpmb/RPMS/x86_64/*.rpm out/; ls -la out
